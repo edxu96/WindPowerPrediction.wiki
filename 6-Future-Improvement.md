@@ -1,3 +1,3 @@
-# 5,  Future Improvement
-
 There still many parameters need to be optimized, like the length of spans in local regression.
+
+# 6.1,  Optimization of the Structure of Tree
