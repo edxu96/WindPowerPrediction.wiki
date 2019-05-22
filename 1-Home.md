@@ -10,12 +10,13 @@ There are some control parameters in the `main.R` file:
 
 ```R
 ## Control parameters
-numFold      <- 10     # [number of folds for cross validation]
-numIte       <- 3      # [number of further iterations]
-wheFurIte    <- FALSE  # [whether do further iterations]
-outputSeries <- 1      # [series number of the output file]
-wheOuput     <- FALSE  # [whether to output the results]
-wheVali      <- FALSE  # [whether to validate the result]
+numFold      <- 10        # [number of folds for cross validation]
+numIte       <- 3         # [number of further iterations]
+wheFurIte    <- FALSE     # [whether do further iterations]
+outputSeries <- 1         # [series number of the output file]
+wheOuput     <- FALSE     # [whether to output the results]
+wheVali      <- FALSE     # [whether to validate the result]
+kernalSeason <- numTrain  # [kernal of seasonal adaptive local regression]
 ## Name of the data files
 # data for validation is the tail data in training data in next session
 strNameTrain <- "Data/TrainData3.csv"
