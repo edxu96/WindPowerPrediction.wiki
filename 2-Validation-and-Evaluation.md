@@ -1,7 +1,8 @@
 
 # 2.1,  Root-Mean-Square Error
 
-The root-mean-square error (`rmse` or `rootMeanSquaredError`) can be used for the indication of prediction accuracy, which can be calculated by the following function.
+The root-mean-square error (`rmse` or `rootMeanSquaredError`) can be used for the indication of prediction accuracy, which can be calculated by the following function. This method will be used both in cross-validation and prediction validation.
+
 ```R
 calPredictionRMSE <- function(vecPred, vecValid){
     lengthNoNa <- sum(!is.na(vecPred), na.rm = T)  # Because we don't count the NA value in the following calculation,
