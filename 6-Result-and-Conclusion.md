@@ -9,9 +9,9 @@
 
 ## Test 1.1
 
-|numFold|numIte|outputSeries|wheOutput|wheVali|numConCoef|deltaKernalSeasonPred|
-|:---:  |:---: |:---:       |:---:    |:---:  |:---:     |:---:                |
-| 10    | 1    | 4          | T       | T     | 360      | 0                   |
+|`numFold`|`numIte`|`outputSeries`|`wheOutput`|`wheVali`|`numConCoef`|`deltaKernalSeasonPred`|
+|:---:    |:---:   |:---:         |:---:      |:---:    |:---:       |:---:                  |
+| 10      | 1      | 4            | T         | T       | 360        | 0                     |
 
 ```
 RMSE = 11.65708
@@ -19,9 +19,9 @@ RMSE = 11.65708
 
 ## Test 1.2
 
-|numFold|numIte|outputSeries|wheOutput|wheVali|numConCoef|deltaKernalSeasonPred|
-|:---:  |:---: |:---:       |:---:    |:---:  |:---:     |:---:                |
-| 10    | 1    | 4          | F       | T     | 360      | numPred / 2         |
+|`numFold`|`numIte`|`outputSeries`|`wheOutput`|`wheVali`|`numConCoef`|`deltaKernalSeasonPred`|
+|:---:    |:---:   |:---:         |:---:      |:---:    |:---:       |:---:                  |
+| 10      | 1      | 4            | F         | T       | 360        | numPred / 2           |
 
 ```
 RMSE = 11.43747
@@ -31,9 +31,9 @@ So we should set the center of prediction period as the kernalSeason.
 
 ## Test 1.3
 
-|numFold|numIte|outputSeries|wheOutput|wheVali|numConCoef|deltaKernalSeasonPred|
-|:---:  |:---: |:---:       |:---:    |:---:  |:---:     |:---:                |
-| 10    | 3    | 5          | F       | T     | 360      | numPred / 2         |
+|`numFold`|`numIte`|`outputSeries`|`wheOutput`|`wheVali`|`numConCoef`|`deltaKernalSeasonPred`|
+|:---:    |:---:   |:---:         |:---:      |:---:    |:---:       |:---:                  |
+| 10      | 3      | 5            | F         | T       | 360        | numPred / 2           |
 
 ```
 RMSE = 13.70948
@@ -41,6 +41,11 @@ RMSE = 13.70948
 
 # Test 2
 
-|numFold|numIte|outputSeries|wheOutput|wheVali|numConCoef|deltaKernalSeasonPred|
-|:---:  |:---: |:---:       |:---:    |:---:  |:---:     |:---:                |
-| 10    | 1    | 6          | F       | F     | 360      | numPred / 2         |
+```
+# strNameTrain <- "Data/TrainData4.csv"
+# strNamePred  <- "Data/WeatherForecastInput4.csv"
+```
+
+|`numFold`|`numIte`|`outputSeries`|`wheOutput`|`wheVali`|`numConCoef`|`deltaKernalSeasonPred`|
+|:---:    |:---:   |:---:         |:---:      |:---:    |:---:       |:---:                  |
+| 10      | 1      | 6            | F         | F       | 360        | numPred / 2           |
