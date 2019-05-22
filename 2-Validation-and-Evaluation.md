@@ -1,6 +1,5 @@
-# 2 Validation and Evaluation
 
-## 2.1,  Root-Mean-Square Error
+# 2.1,  Root-Mean-Square Error
 
 The root-mean-square error (`rmse` or `rootMeanSquaredError`) can be used for the indication of prediction accuracy, which can be calculated by the following function.
 ```R
@@ -12,7 +11,7 @@ calPredictionRMSE <- function(vecPred, vecValid){
 }
 ```
 
-## 2.2,  Cross Validation
+# 2.2,  Cross Validation
 
 To pass the models for every fold, `vecKernal` and `listVecKernalValue` are all the data needed, and the function `predLocalReg` is needed.
 
@@ -39,6 +38,21 @@ The average value `aveARMSE` of `aveRootMeanSquaredError` shows the overall effe
 
 ```R
 aveARMSE = <- sqrt(sum((vecObj - mseBenchmark)^2) / numConCoef) * 100  # %
+```
+
+# 2.3,  Models for Cross-Validation
+
+The `kernalSeason` is the center of the validation period. Besides, the weight for the data in validation period is set to 0, because the effect of those data shouldn't be considered in the cross-validation.
+
+```R
+for (i in 1:numFold) {
+    minSeriesVali <- min(datfTrain[(datfTrain$index == i),]$series)  # [beginning of the validation period]
+    maxSeriesVali <- max(datfTrain[(datfTrain$index == i),]$series)  # [end of the validation period]
+    vecKernalSeason[i] <- (minSeriesVali + maxSeriesVali) / 2  # Set the center time of validation period as the kernal
+    listMatWeightSeason[[i]] <- calMatWeightSeasonGaussian(matWeight, datfTrain$series, vecKernalSeason[i])
+    listMatWeightSeason[[i]][minSeriesVali:maxSeriesVali,] <- 0  # Set the weight for the data in validation period to
+    # 0, because the effect of those data cann't be considered in the cross-validation.
+}
 ```
 
 <!---
