@@ -9,17 +9,17 @@ There are three kinds independent variables: wind speed, wind direction and time
 There are some control parameters in the `main.R` file:
 
 ```R
-## Control parameters
-numFold      <- 10        # [number of folds for cross validation]
-numIte       <- 3         # [number of further iterations]
-wheFurIte    <- FALSE     # [whether do further iterations]
-outputSeries <- 1         # [series number of the output file]
-wheOuput     <- FALSE     # [whether to output the results]
-wheVali      <- FALSE     # [whether to validate the result]
-kernalSeason <- numTrain  # [kernal of seasonal adaptive local regression]
-## Name of the data files
-# data for validation is the tail data in training data in next session
-strNameTrain <- "Data/TrainData3.csv"
+## 0.1,  Control Parameters 1
+numFold      <- 10   # [number of folds for cross validation]
+numIte       <- 1    # [number of further iterations]
+outputSeries <- 6    # [series number of the output file]
+wheOutput    <- T    # [whether to output the results]
+wheVali      <- F    # [whether to validate the result]
+numConCoef   <- 360  # [number of concentration coefficients]
+## 0.2, Name of the data files
+strNameTrain <- "Data/TrainData4.csv"
 strNamePred  <- "Data/WeatherForecastInput4.csv"
-strNameVali  <- "Data/TrainData4.csv"  
+strNameVali  <- "Data/TrainData4.csv"  # Data for validation is the tail data in training data in next session
+## 0.4,  Control Parameters 2
+deltaKernalSeasonPred <- numPred / 2  # will set the center of prediction period as the main season.
 ```
