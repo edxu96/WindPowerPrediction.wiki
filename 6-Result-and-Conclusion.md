@@ -21,10 +21,10 @@ RMSE = 11.65708
 
 |`numFold`|`numIte`|`outputSeries`|`wheOutput`|`wheVali`|`numConCoef`|`deltaKernalSeasonPred`|
 |:---:    |:---:   |:---:         |:---:      |:---:    |:---:       |:---:                  |
-| 10      | 1      | 4            | F         | T       | 360        | numPred / 2           |
+| 10      | 1      | 8            | F         | T       | 360        | numPred / 2           |
 
 ```
-RMSE = 11.43747
+rootMeanSquaredError = 11.40609%
 ```
 
 So we should set the center of prediction period as the kernalSeason.
@@ -37,6 +37,16 @@ So we should set the center of prediction period as the kernalSeason.
 
 ```
 RMSE = 13.70948
+```
+
+## Test 1.4
+
+|`numFold`|`numIte`|`outputSeries`|`wheOutput`|`wheVali`|`numConCoef`|`deltaKernalSeasonPred`|
+|:---:    |:---:   |:---:         |:---:      |:---:    |:---:       |:---:                  |
+| 10      | 1      | 10            | F         | T       | 720        | numPred / 2           |
+
+```
+Validation Result: rootMeanSquaredError = 11.62938%
 ```
 
 # Test 2

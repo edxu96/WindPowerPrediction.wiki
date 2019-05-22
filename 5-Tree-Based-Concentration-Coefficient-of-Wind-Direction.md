@@ -3,7 +3,7 @@ Wind from different directions can make a difference in the wind power output. A
 
 A tree with 360 leaves representing every degree all around the wind farm.
 
-# 5.3,  Optimize the Concentration Coefficients
+# 5.1,  Optimize the Concentration Coefficients
 
 The averaged local regression model is used in the cross-validation the coefficients. It may be more accurate to use the model with concentrated wind speed, but the modelling process needs too much time. Besides, the wind speed concentrated by only one coefficients has little influence on the final
 
@@ -42,7 +42,9 @@ updateWindSpeedCenter <- function(vecPar, dat){
 }
 ```
 
+# 5.3,  Examples of Optimization Result
 
+These are the optimized concentration coefficients in 4-th test. There are obvious
 
 ```
 1-th Iteration. at 260, optimPar = 1.068606, optimObj = 58.24451
