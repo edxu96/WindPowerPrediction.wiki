@@ -38,3 +38,9 @@ So we should set the center of prediction period as the kernalSeason.
 ```
 RMSE = 13.70948
 ```
+
+# Test 2
+
+|numFold|numIte|outputSeries|wheOutput|wheVali|numConCoef|deltaKernalSeasonPred|
+|:---:  |:---: |:---:       |:---:    |:---:  |:---:     |:---:                |
+| 10    | 1    | 6          | F       | F     | 360      | numPred / 2         |
