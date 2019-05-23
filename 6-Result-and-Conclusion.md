@@ -59,3 +59,20 @@ Validation Result: rootMeanSquaredError = 11.62938%
 |`numFold`|`numIte`|`outputSeries`|`wheOutput`|`wheVali`|`numConCoef`|`deltaKernalSeasonPred`|
 |:---:    |:---:   |:---:         |:---:      |:---:    |:---:       |:---:                  |
 | 10      | 1      | 6            | F         | F       | 360        | numPred / 2           |
+
+# Test 3: Approximation Algorithm
+
+```R
+> vecKernal <- c(seq(0, 0.79, by = 0.8 / 22), seq(0.8, 1.0, by = 0.2 / 2))
+> cat("vecKernal = [", paste(vecKernal, collapse = ", "), "]\n", sep = "")
+vecKernal = [0, 0.036, 0.072, 0.109, 0.145, 0.182, 0.218, 0.254, 0.291, 0.327, 0.364, 0.4,
+    0.436, 0.473, 0.509, 0.545, 0.582, 0.618, 0.654, 0.691, 0.727, 0.764, 0.8, 0.9, 1]
+```
+
+|`numFold`|`numIte`|`outputSeries`|`wheOutput`|`wheVali`|`numConCoef`|`deltaKernalSeasonPred`|
+|:---:    |:---:   |:---:         |:---:      |:---:    |:---:       |:---:                  |
+| 10      | 3      | 10           | T         | T       | 360        | numPred / 2           |
+
+```
+Validation Result: rootMeanSquaredError = 11.57282%
+```

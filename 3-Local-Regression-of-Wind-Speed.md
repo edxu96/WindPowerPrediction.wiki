@@ -1,7 +1,26 @@
 
 The relationship between wind speed and wind power out is non-linear. We can divide the range of x variables (normalised wind speed in this case) into several spans, and choose the center of the span as the kernal. For example, we divide the whole range into 10 equal spans, which are [0, 0.1), [0.1, 0.2), [0.2, 0.3), etc. The center of the first span is 0.05, so the observations with wind speed smaller or larger than 0.05 will have a weaker effect on the final result. The longer the distance between 0.05 is, the weaker the effect is. The effect is reflected in the weight matrix in the equations to perform least square minimization to find the optimal regression parameters.
 
-# 3.1,  Kernals in Local Regression
+# 3.1,  Nominal Wind Speed
+
+ECMWF wind forecast data includes two sets of wind, which is the one at 10 m above ground level and the one at 100 m, respectively. Each set is composed of two number, representing the zonal component and the meridional component. The zonal component is the West-East projection of the wind forecast, and the meridional component is the South-North projection. The wind speed before projection is the square root of the sum of squared components. The radian degree and degree can be calculated using the inverse trigonometric function.
+
+```R
+dat <- read.csv("Data/TrainData3.csv", header = T)
+vecU10 <- dat[, 3]
+vecV10 <- dat[, 4]
+vecU100 <- dat[, 5]
+vecV100 <- dat[, 6]
+# Angle related data
+vecCos100 <- vecU100 / sqrt(vecU100^2 + vecV100^2)
+vecCos10 <- vecU10 / sqrt(vecU10^2 + vecV10^2)
+vecDegree100 <- acos(vecCos100) * 180 / pi
+vecDegree100[vecV100 < 0] <- 360 - vecDegree100[vecV100 < 0]
+```
+
+As for how to define the wind speed in model with two sets, a linear combination of wind speed before projection from the two sets can be used. Cross-validation can be used to determine the coefficient.
+
+# 3.2,  Kernals in Local Regression
 
 The arrangement of kernals can make a difference in the final result.
 
@@ -16,7 +35,7 @@ calVecWeightLocalGaussian <- function(sigma, vecX, kernal, numTrain){
 }
 ```
 
-# 3.2,  Weighted Least Square Estimation
+# 3.3,  Weighted Least Square Estimation
 
 After finding the regression relationship for every kernal, we can get the value y (power output in this case) corresponding to the kernal. The line connecting the data points (kernal, kernalValue) is the regression line of the data.
 
@@ -38,7 +57,7 @@ calKernalValue <- function(vecWeightKernal, kernal, numTrainClean, vecX = vecXCl
 }
 ```
 
-# 3.3,  One Possible Set of Kernals of Wind Speed
+# 3.4,  One Possible Set of Kernals of Wind Speed
 
 A local regression model can be visualized in the following graph.
 
@@ -56,7 +75,7 @@ vecKernal[21:25] <- seq(0.7, 1.2, by = 0.5 / 4)
 vecKernal = [0, 0.035, 0.07, 0.105, 0.14, 0.175, 0.21, 0.245, 0.28, 0.315, 0.35, 0.385, 0.42, 0.455, 0.49, 0.525, 0.56, 0.595, 0.63, 0.665, 0.7, 0.825, 0.95, 1.075, 1.2]
 ```
 
-# 3.4,  Prediction using Local Regression Model
+# 3.5,  Prediction using Local Regression Model
 
  To predict the y value given x, we can use the linear interpolation method. Find two adjacent kernals with one smaller than x, and the other one bigger than x, then the predicted value is the linear interpolation of the two kernal values, which is done by the following function.
 
@@ -80,7 +99,7 @@ predLinearInter <- function(vecX, vecKernal, vecKernalValue){
 }
 ```
 
-# 3.5,  Examples of the Calculation Result
+# 3.6,  Examples of the Calculation Result
 
 ```
 --------------------------------------------------------------------------------
