@@ -60,7 +60,7 @@ Validation Result: rootMeanSquaredError = 11.62938%
 |:---:    |:---:   |:---:         |:---:      |:---:    |:---:       |:---:                  |
 | 10      | 1      | 6            | F         | F       | 360        | numPred / 2           |
 
-# Test 3: Approximation Algorithm
+# Test 3: Different Kernals
 
 ```R
 > vecKernal <- c(seq(0, 0.79, by = 0.8 / 22), seq(0.8, 1.0, by = 0.2 / 2))
@@ -75,4 +75,12 @@ vecKernal = [0, 0.036, 0.072, 0.109, 0.145, 0.182, 0.218, 0.254, 0.291, 0.327, 0
 
 ```
 Validation Result: rootMeanSquaredError = 11.57282%
+```
+
+|`numFold`|`numIte`|`outputSeries`|`wheOutput`|`wheVali`|`numConCoef`|`deltaKernalSeasonPred`|
+|:---:    |:---:   |:---:         |:---:      |:---:    |:---:       |:---:                  |
+| 10      | 1      | 11           | T         | T       | 360        | numPred / 2           |
+
+```
+Validation Result: rootMeanSquaredError = 11.47607%
 ```

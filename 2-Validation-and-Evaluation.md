@@ -12,7 +12,13 @@ calPredictionRMSE <- function(vecPred, vecValid){
 }
 ```
 
-# 2.2,  Cross Validation
+# 2.2,  10-Fold Cross-Validation
+
+Because of the effect from temporal dimension, observations are not ought to be divided randomly for 10-Fold cross-validation in this case. The observations are assigned to groups in order of time. The numbers of observations are approximately equal. Every fold is treated as validation set once, while the others except that fold are used to train the model. RMSE is used as the criterion, and the average of the criteria from all folds is the objective value for optimization.
+
+```R
+aveRootMeanSquaredError <- sum(vecRootMeanSquaredError) / numFold  # [mean of mse]
+```
 
 To pass the models for every fold, `vecKernal` and `listVecKernalValue` are all the data needed, and the function `predLocalReg` is needed.
 
@@ -29,13 +35,7 @@ crossValid <- function(vecKernal, listVecKernalValue, datf = datfTrain, numFold 
 }
 ```
 
-Every validation in cross-validation follows a root-mean-squared error. The objective value in optimization using cross-validation is the average value of all the rmse, which is `aveRootMeanSquaredError`.
-
-```R
-aveRootMeanSquaredError <- sum(vecRootMeanSquaredError) / numFold  # [mean of mse]
-```
-
-The average value `aveARMSE` of `aveRootMeanSquaredError` shows the overall effect of all concentration coefficients.
+When the iteration of finding the concentration coefficients is performed, the average value `aveARMSE` of `aveRootMeanSquaredError` shows the overall effect, which tells us whether we should stop iteration.
 
 ```R
 aveARMSE = <- sqrt(sum((vecObj - mseBenchmark)^2) / numConCoef) * 100  # %

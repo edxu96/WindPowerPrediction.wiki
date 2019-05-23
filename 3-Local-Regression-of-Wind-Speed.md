@@ -18,7 +18,14 @@ vecDegree100 <- acos(vecCos100) * 180 / pi
 vecDegree100[vecV100 < 0] <- 360 - vecDegree100[vecV100 < 0]
 ```
 
-As for how to define the wind speed in model with two sets, a linear combination of wind speed before projection from the two sets can be used. Cross-validation can be used to determine the coefficient.
+As for how to define the wind speed in model with two sets, a linear combination of wind speed before projection from the two sets can be used. The coefficient `alpha` can be determined by cross-validation.
+
+```R
+calNorminalSpeed <- function(alpha, datf){
+    vec_speed <- (1 - alpha) * sqrt(datf$u10^2 + datf$v10^2) + alpha * sqrt(datf$u100^2 + datf$v100^2)
+    return(vec_speed)
+}
+```
 
 # 3.2,  Kernals in Local Regression
 
