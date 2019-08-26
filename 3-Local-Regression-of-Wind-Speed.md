@@ -68,7 +68,7 @@ calKernalValue <- function(vecWeightKernal, kernal, numTrainClean, vecX = vecXCl
 
 A local regression model can be visualized in the following graph.
 
-![Local Regression of Wind Speed and Power Output](https://github.com/edxu96/WindPowerPrediction/blob/master/Image/103.png)
+![Local Regression of Wind Speed and Power Output](https://github.com/edxu96/WindPowerPrediction/blob/master/images/103.png)
 
 The spans between data points with nominal wind speed lower than 0.7 are shorter than those greater than 0.7. Short spans can model more sensitive relationship, while longer spans are more robust to bad-behaved data. The code in file `PreLocalReg.R` is:
 
